@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "obsidian-mcp",
+  "description": "MCP server for creating and reading notes in an Obsidian vault, bundled with the english-tutor skill and its session-reminder hook.",
+  "owner": {
+    "name": "Felipe Barreiros",
+    "email": "felipe.barreiros@musa.co"
+  },
+  "plugins": [
+    {
+      "name": "obsidian-mcp",
+      "description": "MCP server for creating and reading notes in an Obsidian vault, bundled with the english-tutor skill and its session-reminder hook.",
+      "author": {
+        "name": "Felipe Barreiros",
+        "email": "felipe.barreiros@musa.co"
+      },
+      "source": "./",
+      "homepage": "https://github.com/felipewww/english-tutor-mcp"
+    }
+  ]
+}

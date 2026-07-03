@@ -1,0 +1,15 @@
+{
+  "description": "Reminds Claude to invoke the english-tutor skill on every message once the tutor session is active.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -cn '{hookSpecificOutput: {hookEventName: \"UserPromptSubmit\", additionalContext: \"Reminder: if English Tutor is active for this session (user answered yes to the session-start prompt), invoke the english-tutor skill and correct this message per its rules before answering, then save the correction via the obsidian-mcp create_note/append_note tools. If the tutor has not been activated or was declined this session, ignore this reminder.\"}}' 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "obsidian-mcp",
-  "description": "MCP server for creating and reading notes in an Obsidian vault.",
+  "description": "MCP server for creating and reading notes in an Obsidian vault, bundled with the english-tutor skill and its session-reminder hook.",
   "version": "1.0.0",
   "author": {
     "name": "Felipe Barreiros",
