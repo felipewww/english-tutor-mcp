@@ -1,44 +1,24 @@
-type ResultData = {
-    content: {
-        type: "text",
-        text: string;
-    }[]
-    isError: boolean
-}
+type ResultContent = { type: "text"; text: string };
 
 export class Result {
-    private readonly _resolvedResult: ResultData = {
-        content: [],
-        isError: false
-    };
+    private constructor(
+        public readonly content: ResultContent[],
+        public readonly isError: boolean,
+    ) {}
 
-    private constructor() {
-
+    /** Successful tool result. */
+    static asText(text: string): Result {
+        return new Result([{ type: "text", text }], false);
     }
 
-    private static instance() {
-        return new Result();
+    /** Expected/validation failure to report to the caller. Not an exception — no logging. */
+    static asFailure(message: string): Result {
+        return new Result([{ type: "text", text: message }], true);
     }
 
-    static asError(error: Error) {
-        const result = this.instance();
-        result._resolvedResult.isError = true;
-        result._resolvedResult.content.push({
-            type: "text",
-            text: error.message,
-        })
-
-        return result;
-    }
-
-    static asText(text: string) {
-        const result = this.instance();
-
-        result._resolvedResult.content.push({
-            type: "text",
-            text,
-        })
-
-        return result;
+    /** Unexpected exception. Logs (console.error now, pino later) and reports it to the caller. */
+    static asError(error: Error): Result {
+        console.error(error);
+        return new Result([{ type: "text", text: error.message }], true);
     }
 }

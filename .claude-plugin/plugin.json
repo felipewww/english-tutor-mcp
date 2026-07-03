@@ -1,0 +1,9 @@
+{
+  "name": "obsidian-mcp",
+  "description": "MCP server for creating and reading notes in an Obsidian vault.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Felipe Barreiros",
+    "email": "felipe.barreiros@musa.co"
+  }
+}

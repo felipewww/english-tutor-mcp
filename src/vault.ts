@@ -3,6 +3,10 @@ import path from "node:path";
 
 export class VaultPathError extends Error {}
 
+export const NOT_CONFIGURED_MESSAGE =
+  "No Obsidian vault is configured yet. Ask the user for the absolute path to their vault folder, " +
+  "then call set_vault_path with it before retrying this call.";
+
 /** Resolves a vault-relative path and rejects anything that escapes the vault folder. */
 export function resolveVaultRelativePath(vaultPath: string, relativePath: string): string {
   const normalized = relativePath.replace(/^[/\\]+/, "");
